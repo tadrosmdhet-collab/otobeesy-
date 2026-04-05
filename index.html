@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة اتوبيسي (العاصمه) - نظام KB المتكامل</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Section -->
+        <section id="login-section" class="active">
+            <div class="login-container">
+                <div class="login-logo-container">
+                    <!-- Placeholder for the user's logo -->
+                    <img src="https://i.ibb.co/L5wV6L3/otobeesy-logo.png" alt="Otobeesy Logo" class="login-logo">
+                </div>
+                <div class="login-box glass-panel 3d-card">
+                    <h2>نظام KB - اتوبيسي</h2>
+                    <div class="login-tabs">
+                        <button class="tab-btn active" data-role="admin">الادمن</button>
+                        <button class="tab-btn" data-role="employee">الموظف</button>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="username">الاسم</label>
+                            <input type="text" id="username" placeholder="ادخل الاسم" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">كلمة السر</label>
+                            <input type="password" id="password" placeholder="ادخل كلمة السر" required>
+                        </div>
+                        <button type="submit" class="btn-primary">دخول</button>
+                        <div class="forgot-password">
+                            <a href="#" id="forgot-pass-btn">نسيت كلمة السر؟</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Section (Hidden by default) -->
+        <section id="main-dashboard" class="hidden">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <img src="https://i.ibb.co/L5wV6L3/otobeesy-logo.png" alt="Otobeesy" class="sidebar-logo">
+                    <h3>اتوبيسي (KB)</h3>
+                    <p id="user-display-name"></p>
+                </div>
+                <ul class="nav-links">
+                    <li class="nav-item active" data-target="kb-section">
+                        <i class="fas fa-book"></i> قسم KB
+                    </li>
+                    <li class="nav-item" data-target="alerts-section" id="alerts-nav">
+                        <i class="fas fa-bell"></i> التنبيهات
+                        <span id="alerts-badge" class="badge-notify hidden">0</span>
+                    </li>
+                    <li class="nav-item" data-target="shipping-section">
+                        <i class="fas fa-shipping-fast"></i> قسم الشحن
+                    </li>
+                    <li class="nav-item" data-target="buses-section">
+                        <i class="fas fa-bus"></i> فئات الباصات
+                    </li>
+                    <li class="nav-item" data-target="training-section">
+                        <i class="fas fa-graduation-cap"></i> اسكربتات التدريب
+                    </li>
+                    <li class="nav-item" data-target="booking-info-section">
+                        <i class="fas fa-info-circle"></i> معلومات الحجز
+                    </li>
+                    <li class="nav-item" data-target="routes-section">
+                        <i class="fas fa-route"></i> مسارات الرحلات
+                    </li>
+                    <li class="nav-item admin-only" data-target="admin-panel">
+                        <i class="fas fa-user-shield"></i> لوحة الادمن
+                    </li>
+                    <li class="nav-item logout">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="content-area">
+                <!-- Content will be dynamically loaded here -->
+                <div id="section-content"></div>
+            </main>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal hidden">
+        <div class="modal-content 3d-effect">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
